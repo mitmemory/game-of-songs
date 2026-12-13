@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guess the Bollywood Beats</title>
+<style>
+:root{--bg:#1c0a2b;--panel:#2f1445;--ink:#fff6e6;--dim:#cbb3da;--gold:#ffc53d;--pink:#e8357c;--green:#1f9d6b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.45 system-ui,sans-serif;min-height:100vh;padding:16px;text-align:center}
+main{max-width:640px;margin:0 auto}
+h1{color:var(--gold);font:800 clamp(24px,7vw,40px)/1.15 Georgia,serif;margin:8px 0 16px}
+h2{font-size:24px;margin:8px 0}
+p{color:var(--dim);margin:8px 0}
+button,input,select{font:inherit;border-radius:12px;border:2px solid transparent;padding:12px 18px}
+button{background:var(--pink);color:#fff;font-weight:700;cursor:pointer;margin:6px}
+button:disabled{opacity:.45;cursor:default}
+button.gold{background:var(--gold);color:#2a1000}
+button.green{background:var(--green)}
+button.ghost{background:transparent;border-color:var(--dim);color:var(--ink);font-weight:500;font-size:15px}
+input,select{width:100%;background:#fff;color:#1c0a2b;margin:4px 0}
+label{display:block;text-align:left;color:var(--dim);font-size:15px;margin-top:10px}
+.panel{background:var(--panel);border-radius:20px;padding:18px;margin:12px 0}
+.hidden{display:none}
+#scores{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.score{background:var(--panel);border-radius:12px;padding:8px 14px;border:2px solid transparent}
+.score.on{border-color:var(--gold)}
+.score b{font-size:28px;color:var(--gold);display:block}
+.wheelbox{position:relative;width:min(320px,80vw);margin:8px auto}
+.wheelbox:before{content:"";position:absolute;top:-6px;left:50%;translate:-50%;border:14px solid transparent;border-top:28px solid var(--ink);z-index:1}
+#wheel{width:100%;display:block;pointer-events:none;border-radius:50%;transition:transform 3.5s cubic-bezier(.15,.8,.15,1)}
+#card{background:var(--ink);color:#2a0a3a;border-radius:20px;padding:20px;min-height:170px;display:flex;flex-direction:column;justify-content:center;border:6px solid var(--gold);margin:12px 0}
+#card .t{font:800 clamp(24px,7vw,36px)/1.2 Georgia,serif}
+#peek{width:100%;padding:22px;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-touch-callout:none}
+#time{font:800 clamp(80px,28vw,160px)/1 system-ui;font-variant-numeric:tabular-nums;color:var(--gold)}
+#time.low{color:#ff5c5c}
+ul{text-align:left;padding-left:20px;color:var(--dim)}
+summary{cursor:pointer;color:var(--gold)}
+@media (prefers-reduced-motion:reduce){#wheel{transition:none}}
+
+#qr{background:#fff;padding:14px;border-radius:16px;width:min(300px,75vw);margin:8px auto}
+#qr svg{width:100%;height:auto;display:block}
+.team{text-align:left;margin:8px 0}
+.team b{color:var(--gold)}
+.link{word-break:break-all;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>Guess the Bollywood Beats</h1>
+<p id="net" role="status"></p>
+<div id="app"></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+const ERAS=[
+{name:"50s–60s",color:"#c2410c",songs:`Mera Joota Hai Japani|Shree 420
+Pyar Hua Iqrar Hua|Shree 420
+Awaara Hoon|Awaara
+Ek Ladki Bheegi Bhaagi Si|Chalti Ka Naam Gaadi
+Babuji Dheere Chalna|Aar Paar
+Kabhi Aar Kabhi Paar|Aar Paar
+Ae Dil Hai Mushkil Jeena Yahan|C.I.D.
+Leke Pehla Pehla Pyar|C.I.D.
+Ude Jab Jab Zulfein Teri|Naya Daur
+Yeh Desh Hai Veer Jawanon Ka|Naya Daur
+Mera Naam Chin Chin Chu|Howrah Bridge
+Aaiye Meherbaan|Howrah Bridge
+Haal Kaisa Hai Janab Ka|Chalti Ka Naam Gaadi
+Sar Jo Tera Chakraye|Pyaasa
+Jaane Kahan Mera Jigar Gaya Ji|Mr. & Mrs. 55
+Chaudhvin Ka Chand Ho|Chaudhvin Ka Chand
+Pyar Kiya To Darna Kya|Mughal-e-Azam
+Mohe Panghat Pe|Mughal-e-Azam
+Ajeeb Dastan Hai Yeh|Dil Apna Aur Preet Parai
+Yahoo! Chahe Koi Mujhe Junglee Kahe|Junglee
+Abhi Na Jao Chhod Kar|Hum Dono
+Main Zindagi Ka Saath Nibhata Chala Gaya|Hum Dono
+Ehsan Tera Hoga Mujh Par|Junglee
+Baar Baar Dekho|China Town
+Yeh Chand Sa Roshan Chehra|Kashmir Ki Kali
+Deewana Hua Badal|Kashmir Ki Kali
+Aaja Aaja Main Hoon Pyar Tera|Teesri Manzil
+O Haseena Zulfon Wali|Teesri Manzil
+Gaata Rahe Mera Dil|Guide
+Aaj Phir Jeene Ki Tamanna Hai|Guide
+Piya Tose Naina Lage Re|Guide
+Lag Ja Gale|Woh Kaun Thi?
+Jhumka Gira Re|Mera Saaya
+Mere Sapno Ki Rani|Aradhana
+Roop Tera Mastana|Aradhana
+Aajkal Tere Mere Pyar Ke Charche|Brahmachari
+Dil Ke Jharokhe Mein|Brahmachari
+Baharon Phool Barsao|Suraj
+Chakke Pe Chakka|Brahmachari
+Mere Mehboob Tujhe|Mere Mehboob
+Yeh Mera Prem Patra Padh Kar|Sangam
+Bol Radha Bol Sangam|Sangam
+Aage Bhi Jaane Na Tu|Waqt
+Ae Meri Zohra Jabeen|Waqt
+Hothon Mein Aisi Baat|Jewel Thief
+Mere Samne Wali Khidki Mein|Padosan
+Ek Chatur Naar|Padosan
+Kajra Mohabbat Wala|Kismat
+Nanha Munna Rahi Hoon|Son of India
+Ina Mina Dika|Aasha`},
+{name:"70s–80s",color:"#be185d",songs:`Khaike Paan Banaraswala|Don
+Yeh Mera Dil|Don
+Dum Maro Dum|Hare Rama Hare Krishna
+Chura Liya Hai Tumne|Yaadon Ki Baaraat
+Mehbooba Mehbooba|Sholay
+Yeh Dosti Hum Nahin Todenge|Sholay
+Holi Ke Din|Sholay
+Piya Tu Ab To Aaja|Caravan
+Chala Jata Hoon|Mere Jeevan Saathi
+Zindagi Ek Safar Hai Suhana|Andaz
+Main Shayar To Nahin|Bobby
+Hum Tum Ek Kamre Mein Band Ho|Bobby
+My Name Is Anthony Gonsalves|Amar Akbar Anthony
+Parda Hai Parda|Amar Akbar Anthony
+Bachna Ae Haseeno|Hum Kisise Kum Naheen
+Kya Hua Tera Wada|Hum Kisise Kum Naheen
+Om Shanti Om|Karz
+Dard-e-Dil|Karz
+Aap Jaisa Koi|Qurbani
+Laila O Laila|Qurbani
+I Am a Disco Dancer|Disco Dancer
+Jimmy Jimmy Aaja Aaja|Disco Dancer
+Rang Barse|Silsila
+Dekha Ek Khwab|Silsila
+Pag Ghunghroo Bandh|Namak Halaal
+Aaj Rapat Jayen|Namak Halaal
+Saara Zamana|Yaarana
+Ek Do Teen|Tezaab
+Hawa Hawai|Mr. India
+Kaate Nahin Kat Te|Mr. India
+Papa Kehte Hain|Qayamat Se Qayamat Tak
+Tirchi Topiwale|Tridev
+Mere Haathon Mein Nau Nau Choodiyan|Chandni
+Dafli Wale Dafli Baja|Sargam
+Koi Yahan Aha Nache Nache|Disco Dancer
+O Saathi Re|Muqaddar Ka Sikandar
+Salaam-e-Ishq|Muqaddar Ka Sikandar
+Dil Cheez Kya Hai|Umrao Jaan
+Gazab Ka Hai Din|Qayamat Se Qayamat Tak
+Kabootar Ja Ja Ja|Maine Pyar Kiya
+Gali Gali Mein|Tridev
+Na Jaane Kahan Se Aayi Hai|Chaalbaaz
+Nainon Mein Sapna|Himmatwala
+Taki O Taki|Himmatwala
+Yamma Yamma|Shaan
+Dil Deewana Bin Sajna Ke|Maine Pyar Kiya
+Aaj Kal Paon Zameen Par|Ghar
+Gore Rang Pe Na Itna|Roti
+Ek Pyar Ka Nagma Hai|Shor
+Pardesiya Yeh Sach Hai Piya|Mr. Natwarlal`},
+{name:"90s–2000s",color:"#6d28d9",songs:`Chaiya Chaiya|Dil Se
+Tujhe Dekha To|Dilwale Dulhania Le Jayenge
+Mehndi Laga Ke Rakhna|Dilwale Dulhania Le Jayenge
+Didi Tera Devar Deewana|Hum Aapke Hain Koun
+Pehla Nasha|Jo Jeeta Wohi Sikandar
+Chura Ke Dil Mera|Main Khiladi Tu Anari
+Tu Cheez Badi Hai Mast|Mohra
+Tip Tip Barsa Paani|Mohra
+Choli Ke Peeche|Khalnayak
+Ole Ole|Yeh Dillagi
+Yeh Kaali Kaali Aankhen|Baazigar
+Kehna Hi Kya|Bombay
+Sona Kitna Sona Hai|Hero No. 1
+Rangeela Re|Rangeela
+Tanha Tanha|Rangeela
+Koi Mil Gaya|Kuch Kuch Hota Hai
+Aati Kya Khandala|Ghulam
+Bole Chudiyan|Kabhi Khushi Kabhie Gham
+Say Shava Shava|Kabhi Khushi Kabhie Gham
+Ek Pal Ka Jeena|Kaho Naa Pyaar Hai
+Mitwa|Lagaan
+Radha Kaise Na Jale|Lagaan
+Dola Re Dola|Devdas
+Kal Ho Naa Ho|Kal Ho Naa Ho
+It's the Time to Disco|Kal Ho Naa Ho
+Dhoom Machale|Dhoom
+Kajra Re|Bunty Aur Babli
+Rock N Roll Soniye|Kabhi Alvida Naa Kehna
+Where's the Party Tonight|Kabhi Alvida Naa Kehna
+Beedi Jalaile|Omkara
+Dard-e-Disco|Om Shanti Om
+Deewangi Deewangi|Om Shanti Om
+Mauja Hi Mauja|Jab We Met
+Nagada Nagada|Jab We Met
+Desi Girl|Dostana
+Pappu Can't Dance|Jaane Tu Ya Jaane Na
+Haule Haule|Rab Ne Bana Di Jodi
+All Izz Well|3 Idiots
+Zoobi Doobi|3 Idiots
+Chak De India|Chak De! India
+Masti Ki Paathshala|Rang De Basanti
+Bumbro|Mission Kashmir
+Jumma Chumma De De|Hum
+Saat Samundar Paar|Vishwatma
+Dholi Taro Dhol Baaje|Hum Dil De Chuke Sanam
+Ruki Ruki Si Zindagi|Mast
+Kambakht Ishq|Pyaar Tune Kya Kiya
+Sheher Ki Ladki|Rakshak
+Oh Oh Jaane Jaana|Pyar Kiya To Darna Kya
+Ishq Kamina|Shakti`},
+{name:"2010s–2020s",color:"#0f766e",songs:`Sheila Ki Jawani|Tees Maar Khan
+Munni Badnaam Hui|Dabangg
+Senorita|Zindagi Na Milegi Dobara
+Chikni Chameli|Agneepath
+Badtameez Dil|Yeh Jawaani Hai Deewani
+Balam Pichkari|Yeh Jawaani Hai Deewani
+Lungi Dance|Chennai Express
+London Thumakda|Queen
+Baby Doll|Ragini MMS 2
+Party All Night|Boss
+Abhi Toh Party Shuru Hui Hai|Khoobsurat
+Gerua|Dilwale
+Malhari|Bajirao Mastani
+Pinga|Bajirao Mastani
+Kala Chashma|Baar Baar Dekho
+Nashe Si Chadh Gayi|Befikre
+Tamma Tamma Again|Badrinath Ki Dulhania
+The Breakup Song|Ae Dil Hai Mushkil
+Zingaat|Dhadak
+Ghoomar|Padmaavat
+Dilbar|Satyameva Jayate
+Aankh Marey|Simmba
+Apna Time Aayega|Gully Boy
+Ghungroo|War
+Garmi|Street Dancer 3D
+Muqabla|Street Dancer 3D
+Dil Bechara|Dil Bechara
+Param Sundari|Mimi
+Chaka Chak|Atrangi Re
+Kesariya|Brahmāstra
+Deva Deva|Brahmāstra
+Naacho Naacho|RRR (Hindi)
+Besharam Rang|Pathaan
+Jhoome Jo Pathaan|Pathaan
+What Jhumka?|Rocky Aur Rani Kii Prem Kahaani
+Chaleya|Jawan
+Zinda Banda|Jawan
+Jamal Kudu|Animal
+Aaj Ki Raat|Stree 2
+Tauba Tauba|Bad Newz
+Swag Se Swagat|Tiger Zinda Hai
+Baby Ko Bass Pasand Hai|Sultan
+Jag Ghoomeya|Sultan
+Gallan Goodiyaan|Dil Dhadakne Do
+Saturday Saturday|Humpty Sharma Ki Dulhania
+Radha|Student of the Year
+Disco Deewane|Student of the Year
+Chammak Challo|Ra.One
+Ooh La La|The Dirty Picture
+Why This Kolaveri Di|3`}
+];
+ERAS.forEach(e=>e.list=e.songs.split("\n").map(r=>r.split("|")));
+
+
+
+const $=id=>document.getElementById(id);
+const PREFIX="bollybeats-", ROOM=(location.hash.match(/^#r=([a-z0-9]{8})$/)||[])[1];
+const rand=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>"abcdefghjkmnpqrstuvwxyz23456789"[b%31]).join("");
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+// DOM builder: text is always inserted as text, never markup
+function h(tag,props,...kids){const e=Object.assign(document.createElement(tag),props||{});e.append(...kids.flat(Infinity).filter(k=>k!=null&&k!==false));return e}
+const render=(...n)=>$("app").replaceChildren(...n.flat(Infinity).filter(Boolean));
+const btn=(text,fn,cls,id)=>h("button",{className:cls||"",onclick:fn,id:id||""},text);
+const net=t=>$("net").textContent=t;
+let lock=null;
+const awake=async()=>{try{if(!lock||lock.released)lock=await navigator.wakeLock.request("screen")}catch(e){}};
+document.addEventListener("click",awake);
+
+function scoreRow(teams,turn,target){return h("div",{id:"scores"},teams.map((t,i)=>h("div",{className:"score"+(i===turn?" on":"")},t.name,h("b",{},t.score+" / "+target))))}
+function cardBox(c){return h("div",{id:"card"},h("div",{className:"t"},c?c.title:"🎬 Secret song"),h("div",{},c?"Film: "+c.film:""))}
+
+if(ROOM)player();else host();
+
+/* ---------- HOST (shared screen) ---------- */
+function host(){
+  const KEY="bbparty";
+  let S=get(KEY), peer=null, links=new Map(), showQR=false, peeking=false, drawn="", ac=null;
+  const save=()=>set(KEY,S);
+  const online=id=>{const l=links.get(id);return !!l&&l.c.open&&Date.now()-l.seen<12000};
+  const joinURL=()=>location.href.split("#")[0]+"#r="+S.code;
+  function beep(f,d){try{ac=ac||new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+
+  if(location.protocol==="file:")net("Upload this file to a web host first. Phones can’t join a file opened from your computer.");
+
+  function setup(){
+    let n=2;const box=h("div");
+    const add=()=>{n=box.children.length+1;if(n<=6)box.append(h("label",{},"Team "+n+" name",h("input",{className:"tn",maxLength:24,value:"Team "+n})))};
+    add();add();
+    const target=h("select",{},[5,7,10].map(v=>h("option",{value:v,selected:v===7},v+" cards")));
+    render(h("div",{className:"panel"},h("h2",{},"Set up teams"),box,btn("+ Add team",add,"ghost"),h("label",{},"Cards needed to win",target)),
+      btn("Create game",()=>{
+        S={code:rand(8),target:+target.value,turn:0,phase:"lobby",used:(S&&S.used)||[[],[],[],[]],players:{},
+          teams:[...box.querySelectorAll(".tn")].map((x,i)=>({name:x.value.trim()||"Team "+(i+1),score:0}))};
+        save();open();draw();
+      },"gold","create"));
+  }
+
+  function open(){
+    if(peer)peer.destroy();
+    links=new Map();
+    peer=new Peer(PREFIX+S.code);
+    peer.on("open",()=>{if(location.protocol!=="file:")net("")});
+    peer.on("connection",c=>{
+      let id=null;
+      c.on("open",()=>c.send({t:"hello",teams:S.teams.map(t=>t.name)}));
+      c.on("data",m=>{
+        if(!m||typeof m!=="object")return;
+        if(m.t==="join"&&typeof m.id==="string"&&/^[a-z0-9]{12}$/.test(m.id)){
+          id=m.id;
+          const name=String(m.name||"").trim().slice(0,20)||"Player", team=m.team|0;
+          if(!S.players[id])S.players[id]={name,team:S.teams[team]?team:0,n:0};
+          links.set(id,{c,seen:Date.now()});
+          if(S.phase==="spin"&&!online(S.perf))pick();
+          save();draw();return;
+        }
+        const l=links.get(id);if(!l||l.c!==c)return;
+        l.seen=Date.now();
+        if(m.t==="ping")c.send({t:"pong"});
+        else if(m.t==="act"&&id===S.perf)act(m.a);
+      });
+    });
+    peer.on("disconnected",()=>setTimeout(()=>{if(!peer.destroyed)peer.reconnect()},2000));
+    peer.on("error",e=>{
+      if(e.type==="peer-unavailable")return;
+      net("Connection problem ("+e.type+"). Retrying…");
+      if(e.type!=="disconnected")setTimeout(()=>{if(S)open()},3000);
+    });
+  }
+
+  function view(id){
+    const p=S.players[id], mine=id===S.perf, live=S.phase==="card"||S.phase==="running";
+    return {t:"state",phase:S.phase,teams:S.teams,turn:S.turn,target:S.target,you:p,mine,
+      perf:S.players[S.perf]?.name||"",msg:S.msg||"",left:S.phase==="running"?S.end-Date.now():0,
+      // the song goes only to the performer until the round is over
+      card:S.cur&&((mine&&live)||S.phase==="result")?S.cur:null};
+  }
+  const push=()=>links.forEach((l,id)=>{if(l.c.open)l.c.send(view(id))});
+
+  function pick(skip){
+    const list=Object.keys(S.players).filter(id=>S.players[id].team===S.turn&&online(id)&&id!==skip)
+      .sort((a,b)=>S.players[a].n-S.players[b].n);
+    S.perf=list[0]||(skip&&online(skip)?skip:null);
+  }
+  const toSpin=()=>{S.phase="spin";S.cur=null;pick();save();draw()};
+
+  function act(a){
+    if(a==="spin"&&S.phase==="spin"){
+      S.phase="spinning";S.era=Math.random()*4|0;draw();
+      const code=S.code;setTimeout(()=>{if(S&&S.code===code&&S.phase==="spinning")deal()},3800);
+    }else if(a==="go"&&S.phase==="card"){
+      S.phase="running";S.end=Date.now()+60000;if(S.players[S.perf])S.players[S.perf].n++;beep(660,.2);save();draw();
+    }else if(a==="got"&&S.phase==="running"){finish(Date.now()<S.end,Date.now()<S.end?"":"Time’s up!")}
+    else if(a==="miss"&&S.phase==="running"){finish(false,"No point this time")}
+  }
+  function deal(){
+    const i=S.era,e=ERAS[i];
+    if(S.used[i].length>=e.list.length)S.used[i]=[];
+    const left=e.list.map((_,k)=>k).filter(k=>!S.used[i].includes(k));
+    const k=left[Math.random()*left.length|0];S.used[i].push(k);
+    S.cur={title:e.list[k][0],film:e.list[k][1]};S.phase="card";save();draw();
+  }
+  function finish(ok,msg){S.phase="result";S.ok=ok;S.msg=msg;if(ok)S.teams[S.turn].score++;save();draw()}
+
+  function roster(){return S.teams.map((t,i)=>{
+    const names=Object.entries(S.players).filter(([,p])=>p.team===i).map(([id,p])=>p.name+(online(id)?"":" (away)"));
+    return h("div",{className:"team"},h("b",{},t.name+": "),names.join(", ")||"waiting for players");
+  })}
+  function joinPanel(){
+    const qr=qrcode(0,"M");qr.addData(joinURL());qr.make();
+    const box=h("div",{id:"qr"});box.innerHTML=qr.createSvgTag({cellSize:4,margin:0,scalable:true});
+    return h("div",{className:"panel"},h("h2",{},"Scan to join"),box,h("p",{className:"link"},joinURL()),roster());
+  }
+  function wheel(spin){
+    const pt=a=>[95*Math.sin(a*Math.PI/180),-95*Math.cos(a*Math.PI/180)].join(" ");
+    const w=h("div",{className:"wheelbox"});
+    w.innerHTML='<svg id="wheel" viewBox="-100 -100 200 200">'+ERAS.map((e,i)=>`<path d="M0 0L${pt(i*90)}A95 95 0 0 1 ${pt(i*90+90)}Z" fill="${e.color}" stroke="#ffc53d" stroke-width="3"/><text transform="rotate(${i*90+45}) translate(0 -58)" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">${e.name}</text>`).join("")+'<circle r="14" fill="#ffc53d"/></svg>';
+    if(spin)requestAnimationFrame(()=>requestAnimationFrame(()=>w.firstChild.style.transform=`rotate(${1800+360-(S.era*90+20+Math.random()*50)}deg)`));
+    return w;
+  }
+  function peekButton(){
+    const slot=h("div",{},cardBox(null));
+    const b=btn("No phone? Hold to see the song here",null,"ghost","peek");
+    const show=on=>slot.replaceChildren(cardBox(on?S.cur:null));
+    b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);show(true)};
+    b.onpointerup=b.onpointercancel=b.onlostpointercapture=b.onblur=b.onkeyup=()=>show(false);
+    b.onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();show(true)}};
+    b.oncontextmenu=e=>e.preventDefault();
+    return [slot,b];
+  }
+  const secs=()=>Math.max(0,Math.ceil((S.end-Date.now())/1000));
+  const counts=()=>Object.keys(S.players).map(id=>id+online(id)).join();
+
+  function draw(){
+    push();drawn=counts();
+    const end=btn("End game",function(){if(this.dataset.armed){S=null;set(KEY,null);peer.destroy();setup()}else{this.dataset.armed=1;this.textContent="Tap again to end this game"}},"ghost");
+    if(S.phase==="lobby")return render(joinPanel(),btn("Start game",toSpin,"gold","start"),h("br"),end);
+    const t=S.teams[S.turn], who=S.players[S.perf]?.name, won=t.score>=S.target;
+    let body;
+    if(S.phase==="spin")body=[h("h2",{},t.name+"’s turn"),h("p",{},who?"Performer: "+who+". Spin from your phone or here.":"No phone joined for this team. Pick a performer and spin here."),wheel(),btn("Spin the wheel",()=>act("spin"),"gold","spin"),who&&btn("Change performer",()=>{pick(S.perf);save();draw()},"ghost")];
+    if(S.phase==="spinning")body=[h("h2",{},"Spinning…"),wheel(true)];
+    if(S.phase==="card")body=[h("h2",{},ERAS[S.era].name+" card"),h("p",{},who?who+", check your phone.":"Performer only! Everyone else look away."),peekButton(),btn("Start 60s timer",()=>act("go"),"gold","go")];
+    if(S.phase==="running")body=[h("h2",{},(who||t.name)+" is acting"),h("div",{id:"time",className:secs()<=10?"low":""},String(secs())),btn("Guessed it!",()=>act("got"),"green","got"),btn("Give up",()=>act("miss"))];
+    if(S.phase==="result")body=[h("h2",{},won?"🏆 "+t.name+" wins!":S.ok?"✅ 1 card to "+t.name:S.msg||"No point this time"),h("p",{},S.cur.title+" ("+S.cur.film+")"),
+      btn(won?"Play again":"Next team",()=>{if(won){S.teams.forEach(x=>x.score=0);S.turn=0}else S.turn=(S.turn+1)%S.teams.length;toSpin()},"gold","next"),h("br"),
+      btn("Wrong call? Change the result",()=>{S.ok=!S.ok;S.msg="";t.score+=S.ok?1:-1;save();draw()},"ghost")];
+    render(scoreRow(S.teams,S.turn,S.target),h("div",{className:"panel"},body),btn(showQR?"Hide join code":"Show join code",()=>{showQR=!showQR;draw()},"ghost"),end,showQR&&joinPanel());
+  }
+
+  let last=0;
+  setInterval(()=>{
+    if(!S)return;
+    if(S.phase==="running"){
+      const s=secs();
+      if(!s){beep(220,.9);finish(false,"Time’s up!")}
+      else if(s!==last){last=s;const e=$("time");if(e){e.textContent=s;e.className=s<=10?"low":""}if(s<=10)beep(880,.08)}
+    }else if((S.phase==="lobby"||showQR)&&counts()!==drawn)draw();
+  },250);
+
+  if(S&&S.phase){if(S.phase==="spinning")S.phase="spin";open();draw()}else setup();
+}
+
+/* ---------- PLAYER (phone) ---------- */
+function player(){
+  let me=get("bbme")||{id:rand(12),name:""};
+  let peer=null,conn=null,seen=0,state=null,teams=null,end=0,joined=me.room===ROOM,busy=false;
+  set("bbme",me);
+  const send=m=>{if(conn&&conn.open)conn.send(m)};
+  const join=team=>send({t:"join",id:me.id,name:me.name,team});
+
+  function connect(){
+    if(peer)peer.destroy();
+    seen=Date.now();net("Connecting…");
+    const p=peer=new Peer();
+    p.on("open",()=>{
+      const c=conn=p.connect(PREFIX+ROOM,{reliable:true});
+      c.on("data",m=>{
+        if(c!==conn)return;
+        seen=Date.now();net("");
+        if(m.t==="hello"){teams=m.teams;joined?join(me.team):form()}
+        if(m.t==="state"){state=m;end=Date.now()+m.left;draw()}
+      });
+    });
+    p.on("error",e=>{if(p===peer)net(e.type==="peer-unavailable"?"Can’t find the game. Keep the host screen open; retrying…":"Connection problem. Retrying…")});
+  }
+
+  function form(){
+    const name=h("input",{maxLength:20,value:me.name,id:"name",placeholder:"Your name"});
+    render(h("div",{className:"panel"},h("h2",{},"Join the game"),h("label",{},"Your name",name),h("p",{},"Pick your team"),
+      teams.map((t,i)=>btn(t,()=>{
+        if(!name.value.trim()){name.focus();return}
+        me.name=name.value.trim();me.team=i;me.room=ROOM;joined=true;set("bbme",me);join(i);
+      },"gold","team"+i))));
+  }
+
+  function draw(){
+    const s=state,t=s.teams[s.turn],send_=a=>()=>send({t:"act",a});
+    const left=()=>Math.max(0,Math.ceil((end-Date.now())/1000));
+    let body=[];
+    if(s.phase==="lobby")body=[h("h2",{},"You’re in!"),h("p",{},"Waiting for the host to start.")];
+    if(s.phase==="spin")body=s.mine?[h("h2",{},"You’re the performer!"),btn("Spin the wheel",send_("spin"),"gold","spin")]:[h("h2",{},t.name+"’s turn"),h("p",{},(s.perf||"A player")+" is performing.")];
+    if(s.phase==="spinning")body=[h("h2",{},"Spinning…"),h("p",{},"Watch the big screen.")];
+    if(s.phase==="card")body=s.mine&&s.card?[h("h2",{},"Your secret song"),cardBox(s.card),btn("Start 60s timer",send_("go"),"gold","go")]:[h("h2",{},"Get ready"),h("p",{},(s.perf||"The performer")+" is reading the card.")];
+    if(s.phase==="running")body=[h("div",{id:"time"},String(left())),s.mine&&s.card?[cardBox(s.card),btn("Guessed it!",send_("got"),"green","got"),btn("Give up",send_("miss"))]:h("p",{},s.you.team===s.turn?"Shout your guesses!":"Other team is guessing.")];
+    if(s.phase==="result")body=[h("h2",{},t.score>=s.target?"🏆 "+t.name+" wins!":s.msg||"Round over"),s.card&&h("p",{},s.card.title+" ("+s.card.film+")")];
+    render(h("p",{},s.you.name+" · "+s.teams[s.you.team].name),scoreRow(s.teams,s.turn,s.target),h("div",{className:"panel"},body));
+  }
+
+  setInterval(()=>{
+    const e=$("time");if(e&&state){const s=Math.max(0,Math.ceil((end-Date.now())/1000));e.textContent=s;e.className=s<=10?"low":""}
+  },250);
+  setInterval(()=>{send({t:"ping"});if(Date.now()-seen>12000)connect()},4000);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden){awake();if(Date.now()-seen>6000)connect()}});
+  connect();
+}
+
+</script>
+</body>
+</html>
