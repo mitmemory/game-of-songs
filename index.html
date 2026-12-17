@@ -43,9 +43,44 @@ summary{cursor:pointer;color:var(--gold)}
 .team{text-align:left;margin:8px 0}
 .team b{color:var(--gold)}
 .link{word-break:break-all;font-size:14px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}.chip{margin:0;padding:8px 14px;background:transparent;border:2px solid var(--dim);color:var(--dim);font-weight:600;font-size:15px}.chip.on{background:var(--gold);border-color:var(--gold);color:#2a1000}
+
+body{background:radial-gradient(circle at 50% -10%,#5b1f7e 0,#1c0a2b 60%) fixed}
+main{position:relative;z-index:1}
+#bg{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+#bg .s{position:absolute;width:clamp(64px,11vw,120px);opacity:.5;animation:bob var(--d,6s) ease-in-out var(--l,0s) infinite alternate}
+#bg .s svg{width:100%;height:auto;display:block;overflow:visible}
+#bg .e{position:absolute;font-size:clamp(22px,4vw,40px);opacity:.55;animation:twinkle var(--d,4s) ease-in-out var(--l,0s) infinite alternate}
+#bg .run{animation:bob 5s ease-in-out infinite alternate,cross var(--c,38s) linear var(--l,0s) infinite}
+@keyframes bob{from{transform:translateY(0) rotate(-7deg)}to{transform:translateY(-26px) rotate(7deg) scale(1.06)}}
+@keyframes twinkle{from{transform:scale(.7) rotate(-15deg);opacity:.2}to{transform:scale(1.2) rotate(15deg);opacity:.7}}
+@keyframes cross{from{left:-130px}to{left:calc(100% + 10px)}}
+.names{display:flex;justify-content:center}
+@media (prefers-reduced-motion:reduce){#bg *{animation:none!important}}
 </style>
 </head>
 <body>
+<div id="bg" aria-hidden="true">
+<svg width="0" height="0" style="position:absolute"><defs>
+<g id="hero"><path d="M16 130Q18 88 50 84Q82 88 84 130Z" fill="#e8357c"/><path d="M40 86L50 110L60 86Z" fill="#f2b27a"/><path d="M44 96l6 8 6-8-6 2z" fill="#ffc53d"/><circle cx="50" cy="52" r="26" fill="#f2b27a"/><path d="M22 48Q20 18 52 20Q82 22 78 48Q70 34 56 35Q40 30 22 48Z" fill="#1b1020"/><path d="M28 24Q40 2 72 12Q54 12 48 28Z" fill="#1b1020"/><rect x="26" y="44" width="48" height="14" rx="7" fill="#111"/><rect x="29" y="46" width="14" height="4" rx="2" fill="#555"/><path d="M34 66Q50 82 66 66Z" fill="#fff" stroke="#a33" stroke-width="2"/></g>
+<g id="heroine"><path d="M14 130Q18 90 50 86Q82 90 86 130Z" fill="#7e22ce"/><path d="M20 44Q50 -8 80 44L86 104Q66 74 50 80Q34 74 14 104Z" fill="#1b1020"/><circle cx="50" cy="54" r="25" fill="#f0b088"/><path d="M24 48Q50 14 76 48Q60 36 50 38Q40 36 24 48Z" fill="#1b1020"/><circle cx="50" cy="40" r="3" fill="#d11"/><ellipse cx="39" cy="55" rx="5" ry="4" fill="#fff"/><ellipse cx="61" cy="55" rx="5" ry="4" fill="#fff"/><circle cx="39" cy="55" r="2.5" fill="#222"/><circle cx="61" cy="55" r="2.5" fill="#222"/><path d="M38 68Q50 78 62 68Q50 72 38 68Z" fill="#d11" stroke="#d11" stroke-width="2"/><circle cx="24" cy="66" r="5" fill="#ffc53d"/><circle cx="76" cy="66" r="5" fill="#ffc53d"/><path d="M6 100Q50 66 94 102Q62 90 6 122Z" fill="#ffc53d" opacity=".92"/></g>
+<g id="villain"><path d="M10 130Q14 88 50 84Q86 88 90 130Z" fill="#2b1b4d"/><path d="M28 84L50 108L72 84L86 66L14 66Z" fill="#c2410c"/><circle cx="50" cy="52" r="25" fill="#d99a6c"/><path d="M26 44Q50 16 74 44Q50 32 26 44Z" fill="#111"/><path d="M32 44L46 48M68 44L54 48" stroke="#111" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="52" r="3" fill="#111"/><circle cx="60" cy="52" r="3" fill="#111"/><path d="M50 63Q38 56 24 68Q38 72 50 66Q62 72 76 68Q62 56 50 63Z" fill="#111"/><path d="M38 72Q50 86 62 72Z" fill="#fff"/><path d="M30 96Q50 112 70 96" stroke="#ffc53d" stroke-width="4" fill="none"/></g>
+</defs></svg>
+<div class="s " style="left:2%;top:14%;--d:5s;--l:-1s"><svg viewBox="0 0 100 130"><use href="#hero"/></svg></div>
+<div class="s " style="right:2%;top:10%;--d:6.5s;--l:-3s"><svg viewBox="0 0 100 130"><use href="#heroine"/></svg></div>
+<div class="s " style="left:3%;bottom:8%;--d:7s;--l:-2s"><svg viewBox="0 0 100 130"><use href="#villain"/></svg></div>
+<div class="s " style="right:3%;bottom:12%;--d:5.5s;--l:-4s"><svg viewBox="0 0 100 130"><use href="#hero"/></svg></div>
+<div class="s run" style="bottom:1%;--c:42s;--l:-10s"><svg viewBox="0 0 100 130"><use href="#villain"/></svg></div>
+<div class="e" style="left:20%;top:8%;--d:3s">⭐</div>
+<div class="e" style="right:22%;top:20%;--d:4s;--l:-1s">🎬</div>
+<div class="e" style="left:12%;top:55%;--d:3.5s;--l:-2s">🎶</div>
+<div class="e" style="right:10%;top:55%;--d:4.5s;--l:-1.5s">💃</div>
+<div class="e" style="left:30%;bottom:6%;--d:3s;--l:-.5s">✨</div>
+<div class="e" style="right:30%;bottom:5%;--d:5s;--l:-2s">🌹</div>
+<div class="e" style="left:8%;top:35%;--d:4s;--l:-3s">🎤</div>
+<div class="e" style="right:6%;top:36%;--d:3.2s;--l:-2s">🕺</div>
+</div>
 <main>
 <h1>Guess the Bollywood Beats</h1>
 <p id="net" role="status"></p>
@@ -54,8 +89,8 @@ summary{cursor:pointer;color:var(--gold)}
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
-const ERAS=[
-{name:"50s–60s",color:"#c2410c",songs:`Mera Joota Hai Japani|Shree 420
+const DECADES=[
+{name:"1950s",color:"#c2410c",songs:`Mera Joota Hai Japani|Shree 420
 Pyar Hua Iqrar Hua|Shree 420
 Awaara Hoon|Awaara
 Ek Ladki Bheegi Bhaagi Si|Chalti Ka Naam Gaadi
@@ -70,7 +105,17 @@ Aaiye Meherbaan|Howrah Bridge
 Haal Kaisa Hai Janab Ka|Chalti Ka Naam Gaadi
 Sar Jo Tera Chakraye|Pyaasa
 Jaane Kahan Mera Jigar Gaya Ji|Mr. & Mrs. 55
-Chaudhvin Ka Chand Ho|Chaudhvin Ka Chand
+Ina Mina Dika|Aasha
+Ichak Dana Beechak Dana|Shree 420
+Dil Ka Haal Sune Dilwala|Shree 420
+Ramaiya Vastavaiya|Shree 420
+Aa Jaa Re Pardesi|Madhumati
+Suhana Safar Aur Yeh Mausam Haseen|Madhumati
+Yeh Raat Bheegi Bheegi|Chori Chori
+Sun Sun Sun Zalima|Aar Paar
+Achha Ji Main Haari|Kala Pani
+Jaane Woh Kaise Log The|Pyaasa`},
+{name:"1960s",color:"#a16207",songs:`Chaudhvin Ka Chand Ho|Chaudhvin Ka Chand
 Pyar Kiya To Darna Kya|Mughal-e-Azam
 Mohe Panghat Pe|Mughal-e-Azam
 Ajeeb Dastan Hai Yeh|Dil Apna Aur Preet Parai
@@ -103,9 +148,8 @@ Hothon Mein Aisi Baat|Jewel Thief
 Mere Samne Wali Khidki Mein|Padosan
 Ek Chatur Naar|Padosan
 Kajra Mohabbat Wala|Kismat
-Nanha Munna Rahi Hoon|Son of India
-Ina Mina Dika|Aasha`},
-{name:"70s–80s",color:"#be185d",songs:`Khaike Paan Banaraswala|Don
+Nanha Munna Rahi Hoon|Son of India`},
+{name:"1970s",color:"#be185d",songs:`Khaike Paan Banaraswala|Don
 Yeh Mera Dil|Don
 Dum Maro Dum|Hare Rama Hare Krishna
 Chura Liya Hai Tumne|Yaadon Ki Baaraat
@@ -121,7 +165,14 @@ My Name Is Anthony Gonsalves|Amar Akbar Anthony
 Parda Hai Parda|Amar Akbar Anthony
 Bachna Ae Haseeno|Hum Kisise Kum Naheen
 Kya Hua Tera Wada|Hum Kisise Kum Naheen
-Om Shanti Om|Karz
+Dafli Wale Dafli Baja|Sargam
+O Saathi Re|Muqaddar Ka Sikandar
+Salaam-e-Ishq|Muqaddar Ka Sikandar
+Aaj Kal Paon Zameen Par|Ghar
+Gore Rang Pe Na Itna|Roti
+Ek Pyar Ka Nagma Hai|Shor
+Pardesiya Yeh Sach Hai Piya|Mr. Natwarlal`},
+{name:"1980s",color:"#7e22ce",songs:`Om Shanti Om|Karz
 Dard-e-Dil|Karz
 Aap Jaisa Koi|Qurbani
 Laila O Laila|Qurbani
@@ -138,10 +189,7 @@ Kaate Nahin Kat Te|Mr. India
 Papa Kehte Hain|Qayamat Se Qayamat Tak
 Tirchi Topiwale|Tridev
 Mere Haathon Mein Nau Nau Choodiyan|Chandni
-Dafli Wale Dafli Baja|Sargam
 Koi Yahan Aha Nache Nache|Disco Dancer
-O Saathi Re|Muqaddar Ka Sikandar
-Salaam-e-Ishq|Muqaddar Ka Sikandar
 Dil Cheez Kya Hai|Umrao Jaan
 Gazab Ka Hai Din|Qayamat Se Qayamat Tak
 Kabootar Ja Ja Ja|Maine Pyar Kiya
@@ -150,12 +198,8 @@ Na Jaane Kahan Se Aayi Hai|Chaalbaaz
 Nainon Mein Sapna|Himmatwala
 Taki O Taki|Himmatwala
 Yamma Yamma|Shaan
-Dil Deewana Bin Sajna Ke|Maine Pyar Kiya
-Aaj Kal Paon Zameen Par|Ghar
-Gore Rang Pe Na Itna|Roti
-Ek Pyar Ka Nagma Hai|Shor
-Pardesiya Yeh Sach Hai Piya|Mr. Natwarlal`},
-{name:"90s–2000s",color:"#6d28d9",songs:`Chaiya Chaiya|Dil Se
+Dil Deewana Bin Sajna Ke|Maine Pyar Kiya`},
+{name:"1990s",color:"#4338ca",songs:`Chaiya Chaiya|Dil Se
 Tujhe Dekha To|Dilwale Dulhania Le Jayenge
 Mehndi Laga Ke Rakhna|Dilwale Dulhania Le Jayenge
 Didi Tera Devar Deewana|Hum Aapke Hain Koun
@@ -172,7 +216,13 @@ Rangeela Re|Rangeela
 Tanha Tanha|Rangeela
 Koi Mil Gaya|Kuch Kuch Hota Hai
 Aati Kya Khandala|Ghulam
-Bole Chudiyan|Kabhi Khushi Kabhie Gham
+Jumma Chumma De De|Hum
+Saat Samundar Paar|Vishwatma
+Dholi Taro Dhol Baaje|Hum Dil De Chuke Sanam
+Ruki Ruki Si Zindagi|Mast
+Sheher Ki Ladki|Rakshak
+Oh Oh Jaane Jaana|Pyar Kiya To Darna Kya`},
+{name:"2000s",color:"#0369a1",songs:`Bole Chudiyan|Kabhi Khushi Kabhie Gham
 Say Shava Shava|Kabhi Khushi Kabhie Gham
 Ek Pal Ka Jeena|Kaho Naa Pyaar Hai
 Mitwa|Lagaan
@@ -197,15 +247,9 @@ Zoobi Doobi|3 Idiots
 Chak De India|Chak De! India
 Masti Ki Paathshala|Rang De Basanti
 Bumbro|Mission Kashmir
-Jumma Chumma De De|Hum
-Saat Samundar Paar|Vishwatma
-Dholi Taro Dhol Baaje|Hum Dil De Chuke Sanam
-Ruki Ruki Si Zindagi|Mast
 Kambakht Ishq|Pyaar Tune Kya Kiya
-Sheher Ki Ladki|Rakshak
-Oh Oh Jaane Jaana|Pyar Kiya To Darna Kya
 Ishq Kamina|Shakti`},
-{name:"2010s–2020s",color:"#0f766e",songs:`Sheila Ki Jawani|Tees Maar Khan
+{name:"2010s",color:"#0f766e",songs:`Sheila Ki Jawani|Tees Maar Khan
 Munni Badnaam Hui|Dabangg
 Senorita|Zindagi Na Milegi Dobara
 Chikni Chameli|Agneepath
@@ -229,22 +273,6 @@ Dilbar|Satyameva Jayate
 Aankh Marey|Simmba
 Apna Time Aayega|Gully Boy
 Ghungroo|War
-Garmi|Street Dancer 3D
-Muqabla|Street Dancer 3D
-Dil Bechara|Dil Bechara
-Param Sundari|Mimi
-Chaka Chak|Atrangi Re
-Kesariya|Brahmāstra
-Deva Deva|Brahmāstra
-Naacho Naacho|RRR (Hindi)
-Besharam Rang|Pathaan
-Jhoome Jo Pathaan|Pathaan
-What Jhumka?|Rocky Aur Rani Kii Prem Kahaani
-Chaleya|Jawan
-Zinda Banda|Jawan
-Jamal Kudu|Animal
-Aaj Ki Raat|Stree 2
-Tauba Tauba|Bad Newz
 Swag Se Swagat|Tiger Zinda Hai
 Baby Ko Bass Pasand Hai|Sultan
 Jag Ghoomeya|Sultan
@@ -253,19 +281,40 @@ Saturday Saturday|Humpty Sharma Ki Dulhania
 Radha|Student of the Year
 Disco Deewane|Student of the Year
 Chammak Challo|Ra.One
-Ooh La La|The Dirty Picture
-Why This Kolaveri Di|3`}
+Ooh La La|The Dirty Picture`},
+{name:"2020s",color:"#15803d",songs:`Garmi|Street Dancer 3D
+Muqabla|Street Dancer 3D
+Dil Bechara|Dil Bechara
+Param Sundari|Mimi
+Chaka Chak|Atrangi Re
+Kesariya|Brahmāstra
+Deva Deva|Brahmāstra
+Besharam Rang|Pathaan
+Jhoome Jo Pathaan|Pathaan
+What Jhumka?|Rocky Aur Rani Kii Prem Kahaani
+Chaleya|Jawan
+Zinda Banda|Jawan
+Jamal Kudu|Animal
+Aaj Ki Raat|Stree 2
+Tauba Tauba|Bad Newz
+Raataan Lambiyan|Shershaah
+Ranjha|Shershaah
+Tere Vaaste|Zara Hatke Zara Bachke
+Lutt Putt Gaya|Dunki
+Apna Bana Le|Bhediya
+Sajni|Laapataa Ladies
+Pehle Bhi Main|Animal
+Tum Kya Mile|Rocky Aur Rani Kii Prem Kahaani
+Saiyaara|Saiyaara
+Arjan Vailly|Animal`}
 ];
-ERAS.forEach(e=>e.list=e.songs.split("\n").map(r=>r.split("|")));
-
-
+DECADES.forEach(e=>e.list=e.songs.split("\n").map(r=>r.split("|")));
 
 const $=id=>document.getElementById(id);
 const PREFIX="bollybeats-", ROOM=(location.hash.match(/^#r=([a-z0-9]{8})$/)||[])[1];
 const rand=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>"abcdefghjkmnpqrstuvwxyz23456789"[b%31]).join("");
 const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-// DOM builder: text is always inserted as text, never markup
 function h(tag,props,...kids){const e=Object.assign(document.createElement(tag),props||{});e.append(...kids.flat(Infinity).filter(k=>k!=null&&k!==false));return e}
 const render=(...n)=>$("app").replaceChildren(...n.flat(Infinity).filter(Boolean));
 const btn=(text,fn,cls,id)=>h("button",{className:cls||"",onclick:fn,id:id||""},text);
@@ -273,16 +322,27 @@ const net=t=>$("net").textContent=t;
 let lock=null;
 const awake=async()=>{try{if(!lock||lock.released)lock=await navigator.wakeLock.request("screen")}catch(e){}};
 document.addEventListener("click",awake);
+const TEAMNAMES=["Masala Mavericks","Thumka Thunder","Filmy Fatafat","Tadka Titans","Jhakaas Jodi","Chai Pe Charcha Club","Kuch Kuch Hota Hai Gang","Samosa Superstars","Dhoom Machale Dhamaka","Item Number Ninjas","Paan Patrol","Lassi Legends","Bhangra Blockbusters","Drama Queens Masala"];
+const ALL=DECADES.map((_,i)=>i);
 
 function scoreRow(teams,turn,target){return h("div",{id:"scores"},teams.map((t,i)=>h("div",{className:"score"+(i===turn?" on":"")},t.name,h("b",{},t.score+" / "+target))))}
 function cardBox(c){return h("div",{id:"card"},h("div",{className:"t"},c?c.title:"🎬 Secret song"),h("div",{},c?"Film: "+c.film:""))}
+// decade chips: sel is an array of decade indexes, edited in place (at least one stays on)
+function chips(sel,onChange){
+  return h("div",{className:"chips"},DECADES.map((d,i)=>h("button",{className:"chip"+(sel.includes(i)?" on":""),onclick:()=>{
+    const k=sel.indexOf(i);
+    if(k>=0){if(sel.length>1)sel.splice(k,1)}else{sel.push(i);sel.sort((a,b)=>a-b)}
+    onChange();
+  }},d.name)));
+}
 
 if(ROOM)player();else host();
 
-/* ---------- HOST (shared screen) ---------- */
+/* ---------- HOST (shared screen, the game leader) ---------- */
 function host(){
-  const KEY="bbparty";
-  let S=get(KEY), peer=null, links=new Map(), showQR=false, peeking=false, drawn="", ac=null;
+  const KEY="bbparty2";
+  let S=get(KEY), peer=null, links=new Map(), showQR=false, drawn="", ac=null;
+  if(S&&S.v!==2)S=null;
   const save=()=>set(KEY,S);
   const online=id=>{const l=links.get(id);return !!l&&l.c.open&&Date.now()-l.seen<12000};
   const joinURL=()=>location.href.split("#")[0]+"#r="+S.code;
@@ -291,13 +351,18 @@ function host(){
   if(location.protocol==="file:")net("Upload this file to a web host first. Phones can’t join a file opened from your computer.");
 
   function setup(){
-    let n=2;const box=h("div");
-    const add=()=>{n=box.children.length+1;if(n<=6)box.append(h("label",{},"Team "+n+" name",h("input",{className:"tn",maxLength:24,value:"Team "+n})))};
+    const box=h("div"), sel=ALL.slice(), chipBox=h("div");
+    let pool=[];
+    const nextName=()=>{if(!pool.length)pool=TEAMNAMES.slice().sort(()=>Math.random()-.5);return pool.pop()};
+    const add=()=>{const n=box.children.length+1;if(n<=6)box.append(h("label",{},"Team "+n+" name",h("input",{className:"tn",maxLength:24,value:nextName()})))};
     add();add();
+    const shuffle=()=>{pool=TEAMNAMES.slice().sort(()=>Math.random()-.5);box.querySelectorAll(".tn").forEach(i=>i.value=nextName())};
+    const drawChips=()=>chipBox.replaceChildren(chips(sel,drawChips));drawChips();
     const target=h("select",{},[5,7,10].map(v=>h("option",{value:v,selected:v===7},v+" cards")));
-    render(h("div",{className:"panel"},h("h2",{},"Set up teams"),box,btn("+ Add team",add,"ghost"),h("label",{},"Cards needed to win",target)),
+    render(h("div",{className:"panel"},h("h2",{},"Set up teams"),box,btn("+ Add team",add,"ghost"),btn("🎲 New funny names",shuffle,"ghost"),h("p",{},"Funny names suggested. Type over any you don’t like."),h("label",{},"Cards needed to win",target)),
+      h("div",{className:"panel"},h("h2",{},"Decades in play"),h("p",{},"Tap to include or leave out a decade. You can change this between turns."),chipBox),
       btn("Create game",()=>{
-        S={code:rand(8),target:+target.value,turn:0,phase:"lobby",used:(S&&S.used)||[[],[],[],[]],players:{},
+        S={v:2,code:rand(8),target:+target.value,turn:0,phase:"lobby",eras:sel.slice(),used:DECADES.map(()=>[]),players:{},
           teams:[...box.querySelectorAll(".tn")].map((x,i)=>({name:x.value.trim()||"Team "+(i+1),score:0}))};
         save();open();draw();
       },"gold","create"));
@@ -319,7 +384,7 @@ function host(){
           if(!S.players[id])S.players[id]={name,team:S.teams[team]?team:0,n:0};
           links.set(id,{c,seen:Date.now()});
           if(S.phase==="spin"&&!online(S.perf))pick();
-          save();draw();return;
+          save();if(S.phase==="spinning")push();else draw();return;
         }
         const l=links.get(id);if(!l||l.c!==c)return;
         l.seen=Date.now();
@@ -338,7 +403,7 @@ function host(){
   function view(id){
     const p=S.players[id], mine=id===S.perf, live=S.phase==="card"||S.phase==="running";
     return {t:"state",phase:S.phase,teams:S.teams,turn:S.turn,target:S.target,you:p,mine,
-      perf:S.players[S.perf]?.name||"",msg:S.msg||"",left:S.phase==="running"?S.end-Date.now():0,
+      perf:S.players[S.perf]?.name||"",msg:S.msg||"",timed:S.phase==="running"&&!!S.end,left:S.phase==="running"&&S.end?S.end-Date.now():0,
       // the song goes only to the performer until the round is over
       card:S.cur&&((mine&&live)||S.phase==="result")?S.cur:null};
   }
@@ -349,23 +414,27 @@ function host(){
       .sort((a,b)=>S.players[a].n-S.players[b].n);
     S.perf=list[0]||(skip&&online(skip)?skip:null);
   }
-  const toSpin=()=>{S.phase="spin";S.cur=null;pick();save();draw()};
+  const toSpin=()=>{S.phase="spin";S.cur=null;S.end=null;pick();save();draw()};
 
-  function act(a){
+  // "from" is "host" for buttons on the leader's screen; phones may not start the timer
+  function act(a,from){
     if(a==="spin"&&S.phase==="spin"){
-      S.phase="spinning";S.era=Math.random()*4|0;draw();
+      S.phase="spinning";S.era=S.eras[Math.random()*S.eras.length|0];draw();
       const code=S.code;setTimeout(()=>{if(S&&S.code===code&&S.phase==="spinning")deal()},3800);
     }else if(a==="go"&&S.phase==="card"){
-      S.phase="running";S.end=Date.now()+60000;if(S.players[S.perf])S.players[S.perf].n++;beep(660,.2);save();draw();
-    }else if(a==="got"&&S.phase==="running"){finish(Date.now()<S.end,Date.now()<S.end?"":"Time’s up!")}
-    else if(a==="miss"&&S.phase==="running"){finish(false,"No point this time")}
+      S.phase="running";S.end=null;if(S.players[S.perf])S.players[S.perf].n++;save();draw();
+    }else if(a==="timer"&&from==="host"&&S.phase==="running"&&!S.end){
+      S.end=Date.now()+60000;beep(660,.2);save();draw();
+    }else if(a==="got"&&S.phase==="running"){
+      const late=S.end&&Date.now()>=S.end;finish(!late,late?"Time’s up!":"");
+    }else if(a==="miss"&&S.phase==="running"){finish(false,"No point this time")}
   }
   function deal(){
-    const i=S.era,e=ERAS[i];
+    const i=S.era,e=DECADES[i];
     if(S.used[i].length>=e.list.length)S.used[i]=[];
     const left=e.list.map((_,k)=>k).filter(k=>!S.used[i].includes(k));
     const k=left[Math.random()*left.length|0];S.used[i].push(k);
-    S.cur={title:e.list[k][0],film:e.list[k][1]};S.phase="card";save();draw();
+    S.cur={title:e.list[k][0],film:e.list[k][1]};S.phase="card";S.end=null;save();draw();
   }
   function finish(ok,msg){S.phase="result";S.ok=ok;S.msg=msg;if(ok)S.teams[S.turn].score++;save();draw()}
 
@@ -378,11 +447,20 @@ function host(){
     const box=h("div",{id:"qr"});box.innerHTML=qr.createSvgTag({cellSize:4,margin:0,scalable:true});
     return h("div",{className:"panel"},h("h2",{},"Scan to join"),box,h("p",{className:"link"},joinURL()),roster());
   }
+  const erasPanel=()=>h("div",{className:"panel"},h("p",{},"Decades in play"),chips(S.eras,()=>{save();draw()}));
   function wheel(spin){
+    const E=S.eras,n=E.length,seg=360/n;
     const pt=a=>[95*Math.sin(a*Math.PI/180),-95*Math.cos(a*Math.PI/180)].join(" ");
+    const fs=n>6?9:n>3?11:13;
+    let svg='<svg id="wheel" viewBox="-100 -100 200 200">';
+    E.forEach((d,j)=>{
+      const D=DECADES[d];
+      svg+=(n===1?`<circle r="95" fill="${D.color}" stroke="#ffc53d" stroke-width="3"/>`:`<path d="M0 0L${pt(j*seg)}A95 95 0 0 1 ${pt(j*seg+seg)}Z" fill="${D.color}" stroke="#ffc53d" stroke-width="3"/>`)
+        +`<text transform="rotate(${n===1?0:j*seg+seg/2}) translate(0 ${n===1?-40:-62})" text-anchor="middle" fill="#fff" font-size="${fs}" font-weight="800">${D.name}</text>`;
+    });
     const w=h("div",{className:"wheelbox"});
-    w.innerHTML='<svg id="wheel" viewBox="-100 -100 200 200">'+ERAS.map((e,i)=>`<path d="M0 0L${pt(i*90)}A95 95 0 0 1 ${pt(i*90+90)}Z" fill="${e.color}" stroke="#ffc53d" stroke-width="3"/><text transform="rotate(${i*90+45}) translate(0 -58)" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">${e.name}</text>`).join("")+'<circle r="14" fill="#ffc53d"/></svg>';
-    if(spin)requestAnimationFrame(()=>requestAnimationFrame(()=>w.firstChild.style.transform=`rotate(${1800+360-(S.era*90+20+Math.random()*50)}deg)`));
+    w.innerHTML=svg+'<circle r="14" fill="#ffc53d"/></svg>';
+    if(spin){const j=E.indexOf(S.era);requestAnimationFrame(()=>requestAnimationFrame(()=>w.firstChild.style.transform=`rotate(${1800+360-(j*seg+seg/2+(Math.random()-.5)*seg*.6)}deg)`))}
     return w;
   }
   function peekButton(){
@@ -401,23 +479,25 @@ function host(){
   function draw(){
     push();drawn=counts();
     const end=btn("End game",function(){if(this.dataset.armed){S=null;set(KEY,null);peer.destroy();setup()}else{this.dataset.armed=1;this.textContent="Tap again to end this game"}},"ghost");
-    if(S.phase==="lobby")return render(joinPanel(),btn("Start game",toSpin,"gold","start"),h("br"),end);
+    if(S.phase==="lobby")return render(joinPanel(),erasPanel(),btn("Start game",toSpin,"gold","start"),h("br"),end);
     const t=S.teams[S.turn], who=S.players[S.perf]?.name, won=t.score>=S.target;
     let body;
     if(S.phase==="spin")body=[h("h2",{},t.name+"’s turn"),h("p",{},who?"Performer: "+who+". Spin from your phone or here.":"No phone joined for this team. Pick a performer and spin here."),wheel(),btn("Spin the wheel",()=>act("spin"),"gold","spin"),who&&btn("Change performer",()=>{pick(S.perf);save();draw()},"ghost")];
     if(S.phase==="spinning")body=[h("h2",{},"Spinning…"),wheel(true)];
-    if(S.phase==="card")body=[h("h2",{},ERAS[S.era].name+" card"),h("p",{},who?who+", check your phone.":"Performer only! Everyone else look away."),peekButton(),btn("Start 60s timer",()=>act("go"),"gold","go")];
-    if(S.phase==="running")body=[h("h2",{},(who||t.name)+" is acting"),h("div",{id:"time",className:secs()<=10?"low":""},String(secs())),btn("Guessed it!",()=>act("got"),"green","got"),btn("Give up",()=>act("miss"))];
+    if(S.phase==="card")body=[h("h2",{},DECADES[S.era].name+" card"),h("p",{},who?who+", check your phone.":"Performer only! Everyone else look away."),peekButton(),btn("Start acting",()=>act("go"),"gold","go")];
+    if(S.phase==="running")body=[h("h2",{},(who||t.name)+" is acting"),
+      S.end?h("div",{id:"time",className:secs()<=10?"low":""},String(secs())):[h("p",{},"No timer running."),btn("⏱ Start 60s timer",()=>act("timer","host"),"gold","timer")],
+      h("br"),btn("Guessed it!",()=>act("got"),"green","got"),btn("Give up",()=>act("miss"))];
     if(S.phase==="result")body=[h("h2",{},won?"🏆 "+t.name+" wins!":S.ok?"✅ 1 card to "+t.name:S.msg||"No point this time"),h("p",{},S.cur.title+" ("+S.cur.film+")"),
       btn(won?"Play again":"Next team",()=>{if(won){S.teams.forEach(x=>x.score=0);S.turn=0}else S.turn=(S.turn+1)%S.teams.length;toSpin()},"gold","next"),h("br"),
       btn("Wrong call? Change the result",()=>{S.ok=!S.ok;S.msg="";t.score+=S.ok?1:-1;save();draw()},"ghost")];
-    render(scoreRow(S.teams,S.turn,S.target),h("div",{className:"panel"},body),btn(showQR?"Hide join code":"Show join code",()=>{showQR=!showQR;draw()},"ghost"),end,showQR&&joinPanel());
+    render(scoreRow(S.teams,S.turn,S.target),h("div",{className:"panel"},body),S.phase==="spin"&&erasPanel(),btn(showQR?"Hide join code":"Show join code",()=>{showQR=!showQR;draw()},"ghost"),end,showQR&&joinPanel());
   }
 
   let last=0;
   setInterval(()=>{
     if(!S)return;
-    if(S.phase==="running"){
+    if(S.phase==="running"&&S.end){
       const s=secs();
       if(!s){beep(220,.9);finish(false,"Time’s up!")}
       else if(s!==last){last=s;const e=$("time");if(e){e.textContent=s;e.className=s<=10?"low":""}if(s<=10)beep(880,.08)}
@@ -430,7 +510,7 @@ function host(){
 /* ---------- PLAYER (phone) ---------- */
 function player(){
   let me=get("bbme")||{id:rand(12),name:""};
-  let peer=null,conn=null,seen=0,state=null,teams=null,end=0,joined=me.room===ROOM,busy=false;
+  let peer=null,conn=null,seen=0,state=null,teams=null,end=0,joined=me.room===ROOM;
   set("bbme",me);
   const send=m=>{if(conn&&conn.open)conn.send(m)};
   const join=team=>send({t:"join",id:me.id,name:me.name,team});
@@ -461,20 +541,21 @@ function player(){
   }
 
   function draw(){
-    const s=state,t=s.teams[s.turn],send_=a=>()=>send({t:"act",a});
+    const s=state,t=s.teams[s.turn],act=a=>()=>send({t:"act",a});
     const left=()=>Math.max(0,Math.ceil((end-Date.now())/1000));
     let body=[];
     if(s.phase==="lobby")body=[h("h2",{},"You’re in!"),h("p",{},"Waiting for the host to start.")];
-    if(s.phase==="spin")body=s.mine?[h("h2",{},"You’re the performer!"),btn("Spin the wheel",send_("spin"),"gold","spin")]:[h("h2",{},t.name+"’s turn"),h("p",{},(s.perf||"A player")+" is performing.")];
+    if(s.phase==="spin")body=s.mine?[h("h2",{},"You’re the performer!"),btn("Spin the wheel",act("spin"),"gold","spin")]:[h("h2",{},t.name+"’s turn"),h("p",{},(s.perf||"A player")+" is performing.")];
     if(s.phase==="spinning")body=[h("h2",{},"Spinning…"),h("p",{},"Watch the big screen.")];
-    if(s.phase==="card")body=s.mine&&s.card?[h("h2",{},"Your secret song"),cardBox(s.card),btn("Start 60s timer",send_("go"),"gold","go")]:[h("h2",{},"Get ready"),h("p",{},(s.perf||"The performer")+" is reading the card.")];
-    if(s.phase==="running")body=[h("div",{id:"time"},String(left())),s.mine&&s.card?[cardBox(s.card),btn("Guessed it!",send_("got"),"green","got"),btn("Give up",send_("miss"))]:h("p",{},s.you.team===s.turn?"Shout your guesses!":"Other team is guessing.")];
+    if(s.phase==="card")body=s.mine&&s.card?[h("h2",{},"Your secret song"),cardBox(s.card),btn("Start acting",act("go"),"gold","go")]:[h("h2",{},"Get ready"),h("p",{},(s.perf||"The performer")+" is reading the card.")];
+    if(s.phase==="running")body=[s.timed?h("div",{id:"time"},String(left())):h("p",{},"No timer. The host can start one."),
+      s.mine&&s.card?[cardBox(s.card),btn("Guessed it!",act("got"),"green","got"),btn("Give up",act("miss"))]:h("p",{},s.you.team===s.turn?"Shout your guesses!":"Other team is guessing.")];
     if(s.phase==="result")body=[h("h2",{},t.score>=s.target?"🏆 "+t.name+" wins!":s.msg||"Round over"),s.card&&h("p",{},s.card.title+" ("+s.card.film+")")];
     render(h("p",{},s.you.name+" · "+s.teams[s.you.team].name),scoreRow(s.teams,s.turn,s.target),h("div",{className:"panel"},body));
   }
 
   setInterval(()=>{
-    const e=$("time");if(e&&state){const s=Math.max(0,Math.ceil((end-Date.now())/1000));e.textContent=s;e.className=s<=10?"low":""}
+    const e=$("time");if(e&&state&&state.timed){const s=Math.max(0,Math.ceil((end-Date.now())/1000));e.textContent=s;e.className=s<=10?"low":""}
   },250);
   setInterval(()=>{send({t:"ping"});if(Date.now()-seen>12000)connect()},4000);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden){awake();if(Date.now()-seen>6000)connect()}});
